@@ -107,7 +107,7 @@ theorem prime_intCast_of_not_isSquare {a b : ℤ} (p : ℕ) [Fact p.Prime] (hp2 
       obtain ⟨u, hu⟩ := hd1
       obtain ⟨v, hv⟩ := hd2
       refine ⟨⟨u, v⟩, ?_⟩
-      ext <;> simp [hu, hv] <;> ring
+      ext <;> simp [hu, hv]
     · rintro ⟨w, rfl⟩
       rw [map_mul, hphi_p, zero_mul]
   refine ⟨?_, ?_, ?_⟩
