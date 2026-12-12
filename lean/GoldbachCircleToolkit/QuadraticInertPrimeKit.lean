@@ -70,17 +70,16 @@ theorem prime_intCast_of_not_isSquare {a b : ℤ} (p : ℕ) [Fact p.Prime] (hp2 
     have hd : (p : ℤ) ∣ (2 : ℤ) := (ZMod.intCast_zmod_eq_zero_iff_dvd 2 p).mp h0'
     have hle : (p : ℤ) ≤ 2 := Int.le_of_dvd (by norm_num) hd
     omega
-  haveI htwo : NeZero (2 : ZMod p) := ⟨h2ne⟩
+  have htwo : NeZero (2 : ZMod p) := ⟨h2ne⟩
   -- the discriminant, and inertness, pushed into `ZMod p`
   have hdiscr : QuadraticAlgebra.discr ((a : ℤ) : ZMod p) ((b : ℤ) : ZMod p)
       = ((QuadraticAlgebra.discr a b : ℤ) : ZMod p) := by
     simp only [QuadraticAlgebra.discr_def]
     push_cast
     ring
-  haveI hfact : Fact (¬ IsSquare (QuadraticAlgebra.discr ((a : ℤ) : ZMod p) ((b : ℤ) : ZMod p))) :=
-    ⟨by rw [hdiscr]; exact h⟩
   have hIsField : IsField (QuadraticAlgebra (ZMod p) ((a : ℤ) : ZMod p) ((b : ℤ) : ZMod p)) :=
-    (QuadraticAlgebra.isField_iff_not_isSquare_discr).mpr hfact.out
+    (@QuadraticAlgebra.isField_iff_not_isSquare_discr (ZMod p) _ htwo
+      ((a : ℤ) : ZMod p) ((b : ℤ) : ZMod p)).mpr (by rw [hdiscr]; exact h)
   -- `p` maps to zero under the base-change hom
   have hphi_p : QuadraticAlgebra.mapRingHom (Int.castRingHom (ZMod p)) a b
       ((p : ℤ) : QuadraticAlgebra ℤ a b) = 0 := by
